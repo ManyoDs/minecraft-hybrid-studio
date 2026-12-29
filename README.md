@@ -1,4 +1,4 @@
-# Voxel Story Director
+# Minecraft Hybrid Studio
 
 Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman narasi sampai pemeriksaan MP4 final. Fokusnya pada gerakan karakter, pilihan kamera, interaksi dengan benda, dan sinkronisasi caption.
 
@@ -43,8 +43,8 @@ cd "$HOME/Documents/CodexProject/minecraft-story-skills"
 Untuk instalasi di komputer baru, jalankan dua perintah ini dari folder tempat kamu ingin menyimpan repo.
 
 ```sh
-gh repo clone ManyoDs/minecraft-story-skills
-cd minecraft-story-skills
+gh repo clone ManyoDs/minecraft-hybrid-studio
+cd minecraft-hybrid-studio
 ```
 
 ### 2. Hubungkan skill ke Codex
@@ -62,7 +62,7 @@ elif [ -f "$PWD/skills/voxel-story-director/SKILL.md" ]; then
   ln -s "$PWD/skills/voxel-story-director" "$target"
   test -f "$target/SKILL.md" && echo "Skill siap digunakan."
 else
-  echo "Buka folder minecraft-story-skills terlebih dahulu."
+  echo "Buka folder repo yang berisi README.md terlebih dahulu."
 fi
 ```
 
@@ -163,7 +163,7 @@ Skrip mengecek resolusi 1440 × 2560, FPS rata-rata, keberadaan audio, dan selis
 
 - **Update skill** — Dari folder repo ini, jalankan `git pull --ff-only`, lalu buka ulang Codex. Instalasi dengan tautan simbolis tidak perlu disalin ulang.
 - **Skill tidak muncul** — Jalankan `ls -l "${CODEX_HOME:-$HOME/.codex}/skills/voxel-story-director/SKILL.md"`. Jika folder repo dipindahkan, periksa kembali tujuan tautannya.
-- **Repo tidak ditemukan** — Periksa akun aktif dengan `gh auth status` dan akses dengan `gh repo view ManyoDs/minecraft-story-skills`.
+- **Repo tidak ditemukan** — Periksa akun aktif dengan `gh auth status` dan akses dengan `gh repo view ManyoDs/minecraft-hybrid-studio`.
 - **Pemeriksaan video gagal** — Pastikan jalur mengarah ke MP4 final, bukan preview. Cocokkan `--fps` dengan komposisi dan `--vo` dengan rekaman yang digunakan.
 
 ## Isi repo
