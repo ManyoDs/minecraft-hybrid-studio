@@ -1,6 +1,10 @@
 # Minecraft Java Edition di Mac
 
-## Mesin baru dengan JAR portabel
+## Pemulihan saat instalasi
+
+Dari folder repo, jalankan `bash install.sh` sebagai pemilik ManyoDs yang login lewat GitHub CLI. Installer mengambil backup JAR pribadi dari draft release privat dan memverifikasi SHA-256. Setelah itu, langsung jalankan setup dari folder kerja. Langkah penyalinan manual di bawah hanya untuk instalasi tanpa pemulihan.
+
+## Alternatif dengan JAR portabel
 
 Untuk visual saja, gunakan satu file client Java Edition milikmu. Pertahankan nama aslinya, misalnya `26.4.1.jar`. Salin secara pribadi ke subfolder `minecraft-local` di folder kerja pilihanmu. Simpan folder itu di luar repo skill. Tidak perlu menyalin launcher, data akun, dunia permainan atau file suara. Setup tidak menjalankan JAR, tidak mengunduh game dan tidak mengambil SFX.
 
@@ -16,7 +20,7 @@ bash "$skill/scripts/setup.sh"
 
 1. Jika `MC_JAR` diisi, hanya file itu yang digunakan. Contoh untuk kedua perintah di atas, jalankan lebih dulu `export MC_JAR="$HOME/Documents/Minecraft/26.4.1.jar"` dengan jalur sebenarnya.
 2. Jika `MC_VERSIONS` diisi, hanya direktori tersebut dan subfolder langsungnya diperiksa.
-3. Tanpa pengaturan khusus, periksa `./minecraft-local/`, lalu `~/Library/Application Support/minecraft/versions/`, kemudian `~/.minecraft/versions/`. Jika ada beberapa client valid pada satu lokasi, pilih satu dengan `MC_JAR`.
+3. Tanpa pengaturan khusus, periksa `./minecraft-local/`, lalu cache installer `${CODEX_HOME:-$HOME/.codex}/voxel-story-director/minecraft-local/`, kemudian `~/Library/Application Support/minecraft/versions/`, kemudian `~/.minecraft/versions/`. Jika ada beberapa client valid pada satu lokasi, pilih satu dengan `MC_JAR`.
 
 Setup memakai engine terkunci di `voxel-studio/engines/minecraft`. Aset tetap lokal di `mc-assets/` dan `public/mc-preview/`. Jangan commit atau bagikan berkas tersebut. Manifest yang cocok dipakai ulang. Gunakan folder kerja baru untuk berpindah versi. Video tes ada di `out/McDemo.mp4` relatif terhadap engine. Tes tidak mengubah proyek cerita yang sudah dibuat, tetapi membangun ulang staging demo.
 

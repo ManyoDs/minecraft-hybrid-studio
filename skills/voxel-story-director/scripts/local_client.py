@@ -22,6 +22,10 @@ def check(path):
         return False
 
 
+def cache_dir():
+    return Path(os.environ.get("CODEX_HOME") or Path.home() / ".codex") / "voxel-story-director" / "minecraft-local"
+
+
 def locate():
     if os.getenv("MC_JAR"):
         path = Path(os.environ["MC_JAR"]).expanduser().resolve()
@@ -29,7 +33,7 @@ def locate():
             fail(f"JAR tidak dapat dibaca atau aset client tidak lengkap: {path}")
         return path
     roots = ([Path(os.environ["MC_VERSIONS"]).expanduser()] if os.getenv("MC_VERSIONS")
-             else [Path.cwd() / "minecraft-local", Path.home() / "Library/Application Support/minecraft/versions",
+             else [Path.cwd() / "minecraft-local", cache_dir(), Path.home() / "Library/Application Support/minecraft/versions",
                    Path.home() / ".minecraft/versions"])
     for folder in roots:
         jars = sorted({p.resolve() for pattern in ("*.jar", "*/*.jar")

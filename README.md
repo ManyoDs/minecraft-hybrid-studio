@@ -12,7 +12,7 @@ Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman 
 
 McDemo memeriksa kesiapan engine dan aset. Saat membuat cerita, Codex membangun karakter dan properti khusus lalu mengujinya di lingkungan bertekstur. Lihat [aturan produksi hybrid](skills/voxel-story-director/SKILL.md#mode-hybrid-untuk-cerita-baru).
 
-Bawa file client JAR milikmu ke Mac baru, lalu jalankan setup dari folder kerja. Launcher dan runtime Java tidak dibutuhkan untuk merender dari JAR yang sudah ada. Engine membaca aset lokal dan merender video lewat Remotion. Koneksi internet tetap diperlukan untuk dependensi awal.
+Untuk akun ManyoDs, jalankan `bash install.sh` dari repo ini agar skill dan backup JAR pribadi terpasang sekaligus. Launcher dan runtime Java tidak dibutuhkan untuk merender dari JAR yang sudah ada. Engine membaca aset lokal dan merender video lewat Remotion. Koneksi internet tetap diperlukan untuk dependensi awal.
 
 [Langkah lengkap untuk JAR portabel, instalasi resmi dan pemilihan versi](skills/voxel-story-director/references/minecraft-java.md)
 
@@ -47,28 +47,23 @@ gh repo clone ManyoDs/minecraft-hybrid-studio
 cd minecraft-hybrid-studio
 ```
 
-### 2. Hubungkan skill ke Codex
+### 2. Instal skill dan pulihkan JAR pribadi
 
-Jalankan dari folder repo yang berisi README ini. Tautan simbolis membuat Codex membaca skill langsung dari repo. Pertahankan folder repo di lokasi yang sama.
+Setelah clone, jalankan perintah ini di folder repo dengan GitHub CLI yang sudah login sebagai pemilik `ManyoDs`.
 
 ```sh
-skills_dir="${CODEX_HOME:-$HOME/.codex}/skills"
-target="$skills_dir/voxel-story-director"
-mkdir -p "$skills_dir"
-if [ -e "$target" ] || [ -L "$target" ]; then
-  echo "Tujuan sudah ada. Periksa lokasinya sebelum mengubah instalasi."
-  ls -ld "$target"
-elif [ -f "$PWD/skills/voxel-story-director/SKILL.md" ]; then
-  ln -s "$PWD/skills/voxel-story-director" "$target"
-  test -f "$target/SKILL.md" && echo "Skill siap digunakan."
-else
-  echo "Buka folder repo yang berisi README.md terlebih dahulu."
-fi
+bash install.sh
 ```
+
+Installer memulihkan `26.4.1.jar` (sekitar 41 MB) dari draft release privat `local-client-26.4.1`, mengecek ukuran, SHA-256 dan isi JAR, lalu membuat tautan skill ke Codex. JAR tidak dijalankan. Lokasi default cache adalah `~/.codex/voxel-story-director/minecraft-local/26.4.1.jar`. Jika `CODEX_HOME` diatur, cache mengikuti direktori tersebut.
+
+Instal ulang memakai cache yang valid tanpa mengunduh ulang. Jika cache rusak, pindahkan file yang dilaporkan lalu jalankan ulang. Jika akses gagal, periksa `gh auth status` dan pastikan backup masih berbentuk draft di repo privat. Jangan publikasikan backup. Pertahankan folder repo agar tautan skill tetap aktif.
+
+**Clone saja atau instalasi lewat installer umum Codex tidak menjalankan skrip ini.** Untuk instalasi lama yang memakai tautan ke repo ini, jalankan `git pull --ff-only` lalu `bash install.sh`. Jika skill sudah disalin ke direktori lain, jalankan `python3 -IB scripts/install.py` dari folder skill versi terbaru yang sudah terpasang. Jika ingin memakai JAR sendiri tanpa pemulihan GitHub, gunakan `bash install.sh --local-only`.
 
 ### 3. Buat video pertama
 
-Buka ulang Codex. Buat folder kerja terpisah dari repo skill. Di dalamnya buat folder `minecraft-local` dan letakkan satu file client asli di sana, misalnya `minecraft-local/26.4.1.jar`. Jika Minecraft Java sudah terpasang di lokasi standar, lewati langkah penyalinan. Buka folder kerja di Codex dan salin prompt ini.
+Buka ulang Codex. Buat folder kerja terpisah dari repo skill. Setup akan menemukan JAR dari cache installer. Buka folder kerja di Codex dan salin prompt ini.
 
 ```text
 Gunakan $voxel-story-director. Siapkan engine di folder ini dan render
@@ -167,6 +162,8 @@ Skrip mengecek resolusi 1440 × 2560, FPS rata-rata, keberadaan audio, dan selis
 - **Pemeriksaan video gagal** — Pastikan jalur mengarah ke MP4 final, bukan preview. Cocokkan `--fps` dengan komposisi dan `--vo` dengan rekaman yang digunakan.
 
 ## Isi repo
+
+- [install.sh](install.sh) memasang skill dan memulihkan backup privat pemilik.
 
 - [SKILL.md](skills/voxel-story-director/SKILL.md) memuat panduan penyutradaraan, animasi, dan pemeriksaan akhir.
 - [openai.yaml](skills/voxel-story-director/agents/openai.yaml) mengatur nama tampilan dan contoh prompt.
