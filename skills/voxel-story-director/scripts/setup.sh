@@ -4,11 +4,16 @@ set -euo pipefail
 ref=63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee
 url=https://github.com/fahniazz/shorts-studio-skills.git
 fail() { echo "$*" >&2; exit 1; }
-case "${1:-}" in
-  --check) check=1 ;;
-  "") check=0 ;;
-  *) fail 'Gunakan bash setup.sh [--check]' ;;
-esac
+scripts=$(cd "$(dirname "$0")" && pwd)
+mode=java
+check=0
+for flag in "$@"; do
+  case "$flag" in
+    --check) check=1 ;;
+    --voxel) mode=voxel ;;
+    *) fail 'Gunakan bash setup.sh [--check] [--voxel]' ;;
+  esac
+done
 for base in /opt/homebrew/bin /usr/local/bin; do
   if ! node -e 'process.exit(+process.versions.node.split(".")[0]>=24?0:1)' 2>/dev/null && [ -x "$base/node" ]; then
     export PATH="$base:$PATH"
@@ -23,19 +28,15 @@ for bin in python3 python3.14 python3.13 python3.12 python3.11 python3.10 /opt/h
   if "$bin" -c 'import sys,venv;sys.exit(sys.version_info<(3,10))' 2>/dev/null; then py=$(command -v "$bin"); break; fi
 done
 [ -n "$py" ] || missing="$missing Python>=3.10"
-versions="${MC_VERSIONS:-$HOME/Library/Application Support/minecraft/versions}"
-if [ ! -d "$versions" ] && [ -d "$HOME/.minecraft/versions" ]; then versions="$HOME/.minecraft/versions"; fi
-found=0
-for jar in "$versions"/*/*.jar; do
-  if [ -s "$jar" ]; then printf 'Kandidat Minecraft Java lokal: %s\n' "$jar"; found=1; fi
-done
-if [ "$found" = 0 ]; then
-  echo 'Minecraft Java opsional untuk demo. Untuk mode game lihat references/minecraft-java.md atau https://www.minecraft.net/en-us/download'
-fi
 [ -z "$missing" ] || fail "Belum tersedia:$missing. Lihat README bagian Prasyarat."
 node -e 'process.exit(+process.versions.node.split(".")[0]>=24?0:1)' || fail 'Perlu Node.js 24 atau lebih baru.'
 node -v
 "$py" --version
+if [ "$mode" = java ]; then
+  MC_JAR=$("$py" -I "$scripts/local_client.py")
+  export MC_JAR
+  printf 'Client Minecraft Java: %s\n' "$MC_JAR"
+fi
 root="$PWD/voxel-studio"
 engine="$root/engines/minecraft"
 [ "$check" = 0 ] || exit 0
@@ -56,6 +57,29 @@ if ! python -c 'import PIL,numpy' 2>/dev/null; then
 fi
 if [ ! -f node_modules/@remotion/cli/remotion-cli.js ]; then
   npm ci --ignore-scripts --no-audit --no-fund
+fi
+if [ "$mode" = java ]; then
+  if [ -f mc-assets/manifest.json ]; then
+    python -I "$scripts/local_client.py" --reuse mc-assets/manifest.json
+  elif [ -e mc-assets ]; then
+    fail 'Aset belum lengkap. Coba dari folder kerja baru.'
+  else
+    python -I tools/mc_extract.py --jar "$MC_JAR"
+    python -I "$scripts/local_client.py" --reuse mc-assets/manifest.json
+  fi
+  python demo/build_demo.py
+  mkdir -p out
+  output=out/McDemo.mp4
+  if [ -e "$output" ]; then output="out/McDemo-$(date +%Y%m%d-%H%M%S)-$$.mp4"; fi
+  browser="${REMOTION_CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
+  args=(--scale=0.5 --concurrency=2 --crf=16)
+  if [ -x "$browser" ]; then args+=("--browser-executable=$browser"); fi
+  node node_modules/@remotion/cli/remotion-cli.js render src/index.ts McDemo "$output" "${args[@]}"
+  ffmpeg -v error -xerror -i "$output" -f null -
+  result=$(ffprobe -v error -select_streams v:0 -count_frames -show_entries stream=width,height,nb_read_frames -of json "$output" | python -c 'import json,sys; s=json.load(sys.stdin)["streams"][0];print(s["width"],s["height"],s["nb_read_frames"],sep=",")')
+  [ "$result" = '540,960,210' ] || fail "Periksa hasil McDemo: $result"
+  printf 'Proyek: %s\nVideo: %s\n' "$engine" "$engine/$output"
+  exit 0
 fi
 output=out/beacon
 if [ -e "$output" ]; then output="out/beacon-$(date +%Y%m%d-%H%M%S)-$$"; fi

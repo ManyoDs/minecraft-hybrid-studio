@@ -2,13 +2,11 @@
 
 Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman narasi sampai pemeriksaan MP4 final. Fokusnya pada gerakan karakter, pilihan kamera, interaksi dengan benda, dan sinkronisasi caption.
 
-**Mulai dari folder kosong di Mac.** Skill bisa menyiapkan engine dan merender demo vertikal 6 detik dengan audio dan caption. Setelah itu, Codex dapat membuat komposisi cerita sesuai naskah atau VO. Skrip setup hanya membuat demo awal.
+**Minecraft Java adalah mode utama.** Bawa file client JAR milikmu ke Mac baru, lalu jalankan setup dari folder kerja. Launcher dan runtime Java tidak dibutuhkan untuk merender dari JAR yang sudah ada. Engine membaca aset lokal dan merender video lewat Remotion. Koneksi internet tetap diperlukan untuk dependensi awal.
 
-| Kebutuhan | Jalur |
-| --- | --- |
-| Video voxel dengan karakter dan lingkungan orisinal | Jalankan setup di bawah. Minecraft Java tidak diperlukan. |
-| Proyek yang memakai aset Minecraft Java milikmu | Ikuti [instalasi Minecraft Java di Mac](skills/voxel-story-director/references/minecraft-java.md) dan petunjuk engine untuk aset lokal. |
-| Proyek yang sudah bisa render | Buka proyek itu di Codex dan langsung gunakan [contoh produksi](#contoh-produksi). |
+[Langkah lengkap untuk JAR portabel, instalasi resmi dan pemilihan versi](skills/voxel-story-director/references/minecraft-java.md)
+
+Jika file hilang atau tidak cocok, proses berhenti. Demo mercusuar hanya berjalan bila kamu secara eksplisit memilih `--voxel`.
 
 ## Prasyarat
 
@@ -60,11 +58,11 @@ fi
 
 ### 3. Buat video pertama
 
-Buka ulang Codex. Pilih folder kerja kosong yang bisa ditulis, terpisah dari repo skill. Salin prompt ini.
+Buka ulang Codex. Buat folder kerja terpisah dari repo skill. Di dalamnya buat folder `minecraft-local` dan letakkan satu file client asli di sana, misalnya `minecraft-local/26.4.1.jar`. Jika Minecraft Java sudah terpasang di lokasi standar, lewati langkah penyalinan. Buka folder kerja di Codex dan salin prompt ini.
 
 ```text
 Gunakan $voxel-story-director. Siapkan engine di folder ini dan render
-demo pertama. Setelah tes berhasil, buat storyboard voxel orisinal
+McDemo dengan JAR lokal. Setelah tes berhasil, buat storyboard
 10 detik tentang anak yang berlari mengejar bus, berhenti, lalu melambaikan
 tangan. Gunakan animasi senyap dulu. Kirim preview MP4.
 ```
@@ -77,9 +75,10 @@ bash "$skill/scripts/setup.sh" --check
 bash "$skill/scripts/setup.sh"
 ```
 
-- `--check` hanya memeriksa prasyarat dan mencari kandidat JAR lokal.
+- `--check` memeriksa prasyarat dan keberadaan tiga entri aset dasar dalam JAR tanpa menyiapkan proyek. Gunakan MC_JAR untuk memilih file tertentu.
 - Setup mengambil [engine dan template caption dari shorts-studio-skills](https://github.com/fahniazz/shorts-studio-skills/tree/63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee/engines/minecraft) pada revisi terkunci. Dependensi npm dan lingkungan Python untuk Pillow serta NumPy berada di dalam `voxel-studio`.
-- Hasil pertama ada di `voxel-studio/engines/minecraft/out/beacon/captions_preview.mp4` dengan 180 frame, 720 × 1280, 30 fps. Tes berikutnya memakai subfolder baru. Setup menolak folder `voxel-studio` dari repo atau revisi lain.
+- Hasil pertama ada di `voxel-studio/engines/minecraft/out/McDemo.mp4`. Video uji berdurasi 7 detik, 210 frame, 540 × 960, 30 fps, tanpa narasi. Tes berikutnya memakai nama baru. Hasil ini menguji pipeline aset, bukan video cerita final.
+- Jika ingin menjalankan tes prosedural tanpa game, gunakan `bash "$skill/scripts/setup.sh" --voxel`. Opsi ini tidak dipilih otomatis.
 - Gunakan `voxel-studio/engines/minecraft` sebagai folder utama proyek animasi untuk produksi berikutnya. Simpan karya sendiri secara terpisah atau di branch kerja sendiri karena checkout engine memakai commit terkunci. Jangan unggah aset game atau VO pribadi ke repo skill.
 
 ### 4. Render cerita dengan audio dan SRT
@@ -88,7 +87,7 @@ Codex perlu membuat komposisi sesuai ceritamu terlebih dahulu. Setelah file ters
 
 ```sh
 skill="${CODEX_HOME:-$HOME/.codex}/skills/voxel-story-director"
-bash "$skill/scripts/render_preview.sh" src/Story.tsx Story \
+bash "$skill/scripts/render_preview.sh" src/index.ts Story \
   projects/slug/audio/vo.wav projects/slug/captions.srt projects/slug/preview.mp4
 ```
 
@@ -161,3 +160,7 @@ Skrip mengecek resolusi 1440 × 2560, FPS rata-rata, keberadaan audio, dan selis
 - [SKILL.md](skills/voxel-story-director/SKILL.md) memuat panduan penyutradaraan, animasi, dan pemeriksaan akhir.
 - [openai.yaml](skills/voxel-story-director/agents/openai.yaml) mengatur nama tampilan dan contoh prompt.
 - [check_final.py](skills/voxel-story-director/scripts/check_final.py) memeriksa metadata video dan audio.
+
+- [setup.sh](skills/voxel-story-director/scripts/setup.sh) menyiapkan engine dan memverifikasi McDemo.
+- [local_client.py](skills/voxel-story-director/scripts/local_client.py) memilih JAR lokal dan mengecek kecocokan dengan manifest.
+- [render_preview.sh](skills/voxel-story-director/scripts/render_preview.sh) menyatukan render cerita, audio dan SRT.

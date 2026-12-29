@@ -1,0 +1,9 @@
+*.jar
+minecraft-local/
+mc-assets/
+public/mc-preview/
+voxel-studio/
+*.mp4
+*.wav
+*.mp3
+__pycache__/
