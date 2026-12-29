@@ -2,7 +2,23 @@
 
 Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman narasi sampai pemeriksaan MP4 final. Fokusnya pada gerakan karakter, pilihan kamera, interaksi dengan benda, dan sinkronisasi caption.
 
-**Repo ini berisi panduan kerja Codex dan skrip pemeriksa video.** Untuk merender animasi, buka proyek yang sudah memiliki engine, komposisi, rig, dan aset, misalnya proyek Minecraft Story berbasis Remotion dan Three.js. Semua itu disimpan terpisah dari repo ini.
+**Mulai dari folder kosong di Mac.** Skill bisa menyiapkan engine dan merender demo vertikal 6 detik dengan audio dan caption. Setelah itu, Codex dapat membuat komposisi cerita sesuai naskah atau VO. Skrip setup hanya membuat demo awal.
+
+| Kebutuhan | Jalur |
+| --- | --- |
+| Video voxel dengan karakter dan lingkungan orisinal | Jalankan setup di bawah. Minecraft Java tidak diperlukan. |
+| Proyek yang memakai aset Minecraft Java milikmu | Ikuti [instalasi Minecraft Java di Mac](skills/voxel-story-director/references/minecraft-java.md) dan petunjuk engine untuk aset lokal. |
+| Proyek yang sudah bisa render | Buka proyek itu di Codex dan langsung gunakan [contoh produksi](#contoh-produksi). |
+
+## Prasyarat
+
+Siapkan Git, Node.js 24+ dengan npm, Python 3.10+, dan FFmpeg dengan ffprobe. Untuk subtitle SRT di render cerita, FFmpeg harus menyertakan libass. Jika memakai Homebrew, instal hanya komponen yang belum tersedia. Untuk instalasi baru, jalankan perintah berikut.
+
+```sh
+brew install git gh node python ffmpeg
+```
+
+Pakai Google Chrome lokal atau biarkan Remotion menyiapkan browser saat render pertama. Jika lokasinya khusus, atur `REMOTION_CHROME` ke jalur executable. Perlu internet saat setup. Tidak ada model suara atau akun layanan TTS yang diperlukan untuk demo.
 
 ## Instalasi di Mac
 
@@ -42,15 +58,41 @@ else
 fi
 ```
 
-### 3. Coba di Codex
+### 3. Buat video pertama
 
-Buka ulang Codex, pilih folder proyek animasi, lalu mulai chat baru. Ketik `$voxel-story-director` atau cari **Voxel Story Director** di daftar skill. Untuk uji awal tanpa render, salin prompt berikut.
+Buka ulang Codex. Pilih folder kerja kosong yang bisa ditulis, terpisah dari repo skill. Salin prompt ini.
 
 ```text
-Gunakan $voxel-story-director. Cek engine, rig, aset, dan perintah render
-di proyek ini. Jelaskan gerakan yang sudah didukung dan yang perlu dibuat.
-Jangan ubah file atau mulai render dulu.
+Gunakan $voxel-story-director. Siapkan engine di folder ini dan render
+demo pertama. Setelah tes berhasil, buat storyboard voxel orisinal
+10 detik tentang anak yang berlari mengejar bus, berhenti, lalu melambaikan
+tangan. Gunakan animasi senyap dulu. Kirim preview MP4.
 ```
+
+Untuk tes manual setelah skill terpasang, jalankan dari folder kerja tadi.
+
+```sh
+skill="${CODEX_HOME:-$HOME/.codex}/skills/voxel-story-director"
+bash "$skill/scripts/setup.sh" --check
+bash "$skill/scripts/setup.sh"
+```
+
+- `--check` hanya memeriksa prasyarat dan mencari kandidat JAR lokal.
+- Setup mengambil [engine dan template caption dari shorts-studio-skills](https://github.com/fahniazz/shorts-studio-skills/tree/63b9d9f9f1d3b43b1cd6a882bb12efff76cc15ee/engines/minecraft) pada revisi terkunci. Dependensi npm dan lingkungan Python untuk Pillow serta NumPy berada di dalam `voxel-studio`.
+- Hasil pertama ada di `voxel-studio/engines/minecraft/out/beacon/captions_preview.mp4` dengan 180 frame, 720 × 1280, 30 fps. Tes berikutnya memakai subfolder baru. Setup menolak folder `voxel-studio` dari repo atau revisi lain.
+- Gunakan `voxel-studio/engines/minecraft` sebagai folder utama proyek animasi untuk produksi berikutnya. Simpan karya sendiri secara terpisah atau di branch kerja sendiri karena checkout engine memakai commit terkunci. Jangan unggah aset game atau VO pribadi ke repo skill.
+
+### 4. Render cerita dengan audio dan SRT
+
+Codex perlu membuat komposisi sesuai ceritamu terlebih dahulu. Setelah file tersedia, jalankan dari folder engine dan ganti contoh jalur serta ID berikut.
+
+```sh
+skill="${CODEX_HOME:-$HOME/.codex}/skills/voxel-story-director"
+bash "$skill/scripts/render_preview.sh" src/Story.tsx Story \
+  projects/slug/audio/vo.wav projects/slug/captions.srt projects/slug/preview.mp4
+```
+
+Skrip memakai resolusi komposisi dan mengganti audio bawaan dengan audio yang diberikan. Gunakan mix lengkap bila ada SFX atau musik. Selisih durasi harus kurang dari 0,1 detik. Gunakan nama output baru untuk setiap revisi.
 
 ## Contoh produksi
 

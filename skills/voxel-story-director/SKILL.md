@@ -1,11 +1,25 @@
 ---
 name: voxel-story-director
-description: Sutradarai video cerita voxel vertikal di proyek Minecraft Story, Remotion dan Three.js. Gunakan saat mengubah narasi atau VO menjadi storyboard, memperbaiki gerak jalan, kontak tangan, kamera atau kedipan objek, serta memeriksa render final 2K.
+description: Siapkan engine dan render demo dari folder kosong di macOS. Sutradarai video cerita voxel vertikal di proyek Minecraft Story, Remotion dan Three.js. Gunakan saat mengubah narasi atau VO menjadi storyboard, memperbaiki gerak jalan, kontak tangan, kamera atau kedipan objek, serta memeriksa render final 2K.
 ---
 
 # Voxel Story Director
 
-Ikuti tahap yang diminta pengguna. Saat merevisi, mulai dari versi terakhir yang disetujui dan pertahankan bagian yang sudah beres. Skill ini memerlukan proyek animasi untuk merender. Cari komposisi, rig, aset, dan perintah render lokal sebelum mengubah kode. Jika proyek menyediakan skill minecraft-story atau captions, gunakan untuk tahap terkait sesuai instruksi proyek.
+Ikuti tahap yang diminta pengguna. Saat merevisi, mulai dari versi terakhir yang disetujui dan pertahankan bagian yang sudah beres.
+
+## Saat diminta membuat video
+
+1. Untuk permintaan ide, naskah atau pemeriksaan saja, jangan instal atau render. Untuk video, cari proyek siap pakai di folder aktif atau `voxel-studio/engines/minecraft`. Prioritaskan komposisi dan perintah lokal untuk revisi.
+2. Jika belum ada engine, jalankan `bash "<skill>/scripts/setup.sh" --check` dari folder kerja. Ganti `<skill>` dengan folder SKILL.md ini. Cek Git, Node 24+, npm, Python 3.10+, FFmpeg, ffprobe dan browser. Jika ada dependensi yang kurang, identifikasi yang spesifik. Sesudah prasyarat siap, jalankan `bash "<skill>/scripts/setup.sh"` dari folder yang sama. Ini mengunduh engine publik ke subfolder baru, memasang dependensi lokal dan merender uji 6 detik. Gunakan jalur proyek dan MP4 yang tercetak. Jangan menimpa proyek berbeda atau mengulang setup untuk setiap cerita.
+3. Untuk animasi voxel orisinal, lanjutkan langsung dari folder engine, walaupun game belum terpasang. Untuk permintaan yang butuh aset Minecraft Java lokal, baca [panduan Java](references/minecraft-java.md). Laporkan jika versi atau aset yang diperlukan belum tersedia. Jangan menyatakan mode Minecraft siap hanya karena tes mercusuar lolos.
+4. Setelah tes, lanjutkan cerita yang diminta di giliran yang sama. Di proyek baru, baca `src/Beacon.tsx` sebagai contoh struktur Remotion. Buat entry terpisah `src/<NamaCerita>.tsx` dengan registerRoot, Composition ber-ID unik dan ThreeCanvas. Rancang adegan orisinal sesuai shotlist. Animasikan tiap shot memakai frame lokal, misalnya Sequence. Gunakan Math.round(durasiVO * fps) sebagai jumlah frame. Gunakan ukuran preview 540 × 960 atau 720 × 1280. Jangan mengganti cerita pengguna dengan demo.
+5. Jika tersedia VO atau mix final dan SRT, jalankan dari folder engine dengan jalur sebenarnya.
+
+```sh
+bash "<skill>/scripts/render_preview.sh" src/Story.tsx Story projects/slug/audio/vo.wav projects/slug/captions.srt projects/slug/preview.mp4
+```
+
+Perintah ini mematikan audio komposisi dan memakai track eksternal. Jika ada musik atau SFX yang disetujui, berikan mix lengkap. Tanpa VO, gunakan CLI lokal `./node_modules/.bin/remotion render src/Story.tsx Story projects/slug/silent.mp4 --muted` untuk storyboard senyap sesuai permintaan. Pertahankan alur persetujuan untuk tahap selanjutnya.
 
 ## Cerita dan audio
 
