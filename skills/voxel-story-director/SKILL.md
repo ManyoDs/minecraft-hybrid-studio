@@ -1,6 +1,6 @@
 ---
 name: voxel-story-director
-description: Siapkan Minecraft Java dari client JAR lokal dan render McDemo di macOS. Sutradarai video cerita voxel vertikal di proyek Minecraft Story, Remotion dan Three.js. Gunakan saat mengubah narasi atau VO menjadi storyboard, memperbaiki gerak jalan, kontak tangan, kamera atau kedipan objek, serta memeriksa render final 2K.
+description: Buat cerita hybrid dengan dunia Minecraft Java dari JAR lokal, karakter voxel orisinal dan properti custom. Sutradarai video cerita voxel vertikal di proyek Minecraft Story, Remotion dan Three.js. Gunakan saat mengubah narasi atau VO menjadi storyboard, memperbaiki gerak jalan, kontak tangan, kamera atau kedipan objek, serta memeriksa render final 2K.
 ---
 
 # Voxel Story Director
@@ -10,7 +10,7 @@ Ikuti tahap yang diminta pengguna. Saat merevisi, mulai dari versi terakhir yang
 ## Saat diminta membuat video
 
 1. Untuk permintaan ide, naskah atau pemeriksaan saja, jangan instal atau render. Untuk video, cari proyek siap pakai di folder aktif atau `voxel-studio/engines/minecraft`. Prioritaskan komposisi dan perintah lokal untuk revisi.
-2. Untuk video baru, gunakan **Minecraft Java sebagai default**. Jika engine sudah siap dengan aset Minecraft lokal, gunakan langsung. Jangan beralih otomatis ke Beacon atau karakter voxel generik. Mode prosedural hanya atas permintaan eksplisit pengguna melalui `--voxel`.
+2. Untuk cerita baru, gunakan **Hybrid Minecraft Java + Custom Voxel** secara default. Terapkan pembagian visual di bawah kecuali pengguna meminta gaya lain. Jika engine sudah siap dengan aset Minecraft lokal, gunakan langsung. Jangan beralih otomatis ke Beacon atau karakter voxel generik. Mode prosedural hanya atas permintaan eksplisit pengguna melalui `--voxel`.
 3. Untuk setup baru, baca [panduan Java](references/minecraft-java.md). Jalankan `bash "<skill>/scripts/setup.sh" --check` dari folder kerja. Ganti `<skill>` dengan lokasi skill ini. Jika JAR belum tersedia, jelaskan cara menyediakan client milik pengguna di `minecraft-local/`. Jika beberapa versi ditemukan, gunakan versi yang diminta atau tanyakan pilihannya. Jangan mengunduh game, menjalankan JAR, membagikan aset, atau meminta kredensial.
 4. Jalankan `bash "<skill>/scripts/setup.sh"` dari folder yang sama. Ini memasang engine, menyiapkan aset lokal, lalu merender dan memverifikasi McDemo. Jika gagal, laporkan tahap yang gagal. Setelah berhasil, buka folder engine yang dicetak. Gunakan PATH Node 24+ dan aktifkan `source ../../.voxel-env/bin/activate` untuk alat Python. Jangan mengulang setup setiap produksi.
 5. Lanjutkan cerita yang diminta. Baca README engine, `demo/build_demo.py` dan `src/Root.tsx`. Buat scene, plan, direction dan voice di jalur cerita tersendiri. Gunakan McShort dan komposisi ber-ID unik, pertahankan demo dan proyek lain. Sesuaikan durasi dengan VO. Untuk preview 540 × 960 dari komposisi 1080 × 1920 gunakan skala 0.5. Jangan menyerahkan McDemo sebagai pengganti cerita.
@@ -21,6 +21,14 @@ bash "<skill>/scripts/render_preview.sh" src/index.ts Story projects/slug/audio/
 ```
 
 Perintah ini mematikan audio komposisi dan memakai track eksternal. Jika ada musik atau SFX yang disetujui, berikan mix lengkap. Tanpa VO, gunakan CLI lokal `./node_modules/.bin/remotion render src/index.ts Story projects/slug/silent.mp4 --muted` untuk storyboard senyap sesuai permintaan. Pertahankan alur persetujuan untuk tahap selanjutnya.
+
+## Mode hybrid untuk cerita baru
+
+- **Dunia** — Buat tata letak orisinal untuk tanah, jalan, vegetasi, bangunan, dan interior. Gunakan blok dan tekstur dari aset Minecraft Java yang disediakan pengguna secara lokal. Isi set lewat pipeline staging engine. Periksa bahwa world.json berisi blok dan tekstur yang dirujuk tersedia. Hindari set kosong dengan latar balok warna polos.
+- **Karakter** — Rancang tokoh cerita dengan rig voxel custom, siluet, pakaian, ekspresi dan gestur sendiri. Gunakan pola gerak Dad’s Old Shoes V3 bila tersedia. Pada mesin baru tanpa Shoes.tsx, ikuti bagian Gerak dan kontak. Jangan mendaftarkan tokoh yang sama sekaligus sebagai aktor bawaan dan rig custom.
+- **Properti** — Gunakan benda custom bila detailnya berperan dalam cerita, misalnya sepatu robek, amplop bertulisan dan bekal berengsel. Pertahankan skala terhadap blok dan titik kontak dengan tangan.
+- **Integrasi** — Tempatkan rig dan properti pada ruang 3D yang sama dengan dunia. Gunakan kamera, pencahayaan, bayangan dan pengujian kedalaman yang sama. Batasi pemanggilan rig ke komposisi cerita terkait agar proyek lama tetap utuh.
+- **Uji visual** — McDemo hanya menguji aset dan engine. Sebelum render panjang, periksa cuplikan lebar yang memperlihatkan tekstur dunia dan gerak karakter bersama, lalu cuplikan dekat ekspresi dan interaksi dengan properti. Jika salah satu lapisan belum terlihat, perbaiki dan uji ulang sebelum menyatakan mode hybrid berfungsi.
 
 ## Cerita dan audio
 

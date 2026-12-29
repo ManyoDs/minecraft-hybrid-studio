@@ -2,7 +2,17 @@
 
 Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman narasi sampai pemeriksaan MP4 final. Fokusnya pada gerakan karakter, pilihan kamera, interaksi dengan benda, dan sinkronisasi caption.
 
-**Minecraft Java adalah mode utama.** Bawa file client JAR milikmu ke Mac baru, lalu jalankan setup dari folder kerja. Launcher dan runtime Java tidak dibutuhkan untuk merender dari JAR yang sudah ada. Engine membaca aset lokal dan merender video lewat Remotion. Koneksi internet tetap diperlukan untuk dependensi awal.
+**Mode default untuk cerita baru adalah Hybrid Minecraft Java + Custom Voxel.**
+
+| Bagian | Cara produksi |
+| --- | --- |
+| Lingkungan | Blok dan tekstur lokal Minecraft Java untuk tanah, jalan, pohon, bangunan, dan interior |
+| Karakter | Rig voxel orisinal dengan ekspresi wajah, gestur, dan animasi jalan seperti Dad’s Old Shoes V3 |
+| Properti cerita | Model custom untuk detail seperti sepatu bolong, amplop, dan kotak bekal |
+
+McDemo memeriksa kesiapan engine dan aset. Saat membuat cerita, Codex membangun karakter dan properti khusus lalu mengujinya di lingkungan bertekstur. Lihat [aturan produksi hybrid](skills/voxel-story-director/SKILL.md#mode-hybrid-untuk-cerita-baru).
+
+Bawa file client JAR milikmu ke Mac baru, lalu jalankan setup dari folder kerja. Launcher dan runtime Java tidak dibutuhkan untuk merender dari JAR yang sudah ada. Engine membaca aset lokal dan merender video lewat Remotion. Koneksi internet tetap diperlukan untuk dependensi awal.
 
 [Langkah lengkap untuk JAR portabel, instalasi resmi dan pemilihan versi](skills/voxel-story-director/references/minecraft-java.md)
 
@@ -63,7 +73,8 @@ Buka ulang Codex. Buat folder kerja terpisah dari repo skill. Di dalamnya buat f
 ```text
 Gunakan $voxel-story-director. Siapkan engine di folder ini dan render
 McDemo dengan JAR lokal. Setelah tes berhasil, buat storyboard
-10 detik tentang anak yang berlari mengejar bus, berhenti, lalu melambaikan
+10 detik dengan jalan bertekstur Minecraft Java dan tokoh voxel custom.
+Anak itu berlari mengejar bus, berhenti, lalu melambaikan
 tangan. Gunakan animasi senyap dulu. Kirim preview MP4.
 ```
 

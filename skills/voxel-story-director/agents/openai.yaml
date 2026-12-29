@@ -1,4 +1,4 @@
 interface:
   display_name: "Voxel Story Director"
-  short_description: "Sutradarai animasi voxel, cek gerak, dan render 2K"
-  default_prompt: "Gunakan $voxel-story-director untuk membuat storyboard dari VO ini dan cek gerakan karakter sebelum render 2K."
+  short_description: "Dunia Minecraft Java, karakter voxel custom, dan render 2K"
+  default_prompt: "Gunakan $voxel-story-director untuk membuat storyboard dari VO ini dengan lingkungan Minecraft Java, karakter dan properti voxel custom."
