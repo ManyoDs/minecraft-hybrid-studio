@@ -1,11 +1,23 @@
 ---
 name: voxel-story-director
-description: Buat cerita hybrid dengan dunia Minecraft Java dari JAR lokal, karakter voxel orisinal dan properti custom. Sutradarai video cerita voxel vertikal di proyek Minecraft Story, Remotion dan Three.js. Gunakan saat mengubah narasi atau VO menjadi storyboard, memperbaiki gerak jalan, kontak tangan, kamera atau kedipan objek, serta memeriksa render final 2K.
+description: Buat Minecraft Hybrid Shorts dengan Remotion dan Three.js. Gunakan untuk Emotional Story, Absurd Challenge bertingkat, POV Gameplay Story, Minecraft Dad, timelapse building, storyboard, audio, caption, revisi animasi dan render 2K.
 ---
 
 # Voxel Story Director
 
 Ikuti tahap yang diminta pengguna. Saat merevisi, mulai dari versi terakhir yang disetujui dan pertahankan bagian yang sudah beres.
+
+## Pilih format sebelum storyboard
+
+Baca [panduan tiga format](references/formats.md) dan terapkan bagian yang cocok dengan permintaan.
+
+| Format | Durasi | Pemicu |
+| --- | --- | --- |
+| Minecraft Emotional Story | 60–90 dtk | Narasi, konflik, plot twist |
+| Minecraft Absurd Challenge | 20–30 dtk | Versus, tes ketahanan, level, damage |
+| Minecraft POV Gameplay Story | 45–75 dtk | First-person, Minecraft Dad, dialog dan building timelapse |
+
+Prioritaskan permintaan spesifik dan versi pilihan pengguna. Terapkan pemeriksaan gerak yang sesuai dengan aksi dalam video.
 
 ## Saat diminta membuat video
 
@@ -13,14 +25,14 @@ Ikuti tahap yang diminta pengguna. Saat merevisi, mulai dari versi terakhir yang
 2. Untuk cerita baru, gunakan **Hybrid Minecraft Java + Custom Voxel** secara default. Terapkan pembagian visual di bawah kecuali pengguna meminta gaya lain. Jika engine sudah siap dengan aset Minecraft lokal, gunakan langsung. Jangan beralih otomatis ke Beacon atau karakter voxel generik. Mode prosedural hanya atas permintaan eksplisit pengguna melalui `--voxel`.
 3. Untuk setup baru, baca [panduan Java](references/minecraft-java.md). Jalankan `bash "<skill>/scripts/setup.sh" --check` dari folder kerja. Ganti `<skill>` dengan lokasi skill ini. Untuk instalasi skill atas permintaan pemilik ManyoDs, gunakan `bash install.sh` dari root repo agar backup privat ikut dipulihkan. Setup biasa memakai cache dan tidak mengunduh JAR. Jika belum tersedia, jelaskan opsi installer atau client lokal di `minecraft-local/`. Jika beberapa versi ditemukan, gunakan versi yang diminta atau tanyakan pilihannya. Jangan mengambil JAR dari sumber lain, menjalankan JAR, membagikan aset, atau meminta kredensial.
 4. Jalankan `bash "<skill>/scripts/setup.sh"` dari folder yang sama. Ini memasang engine, menyiapkan aset lokal, lalu merender dan memverifikasi McDemo. Jika gagal, laporkan tahap yang gagal. Setelah berhasil, buka folder engine yang dicetak. Gunakan PATH Node 24+ dan aktifkan `source ../../.voxel-env/bin/activate` untuk alat Python. Jangan mengulang setup setiap produksi.
-5. Lanjutkan cerita yang diminta. Baca README engine, `demo/build_demo.py` dan `src/Root.tsx`. Buat scene, plan, direction dan voice di jalur cerita tersendiri. Gunakan McShort dan komposisi ber-ID unik, pertahankan demo dan proyek lain. Sesuaikan durasi dengan VO. Untuk preview 540 × 960 dari komposisi 1080 × 1920 gunakan skala 0.5. Jangan menyerahkan McDemo sebagai pengganti cerita.
-6. Jika tersedia VO atau mix final dan SRT, jalankan dari folder engine dengan jalur sebenarnya.
+5. Lanjutkan cerita yang diminta. Baca README engine, `demo/build_demo.py` dan `src/Root.tsx`. Buat scene, plan, direction dan voice di jalur cerita tersendiri. Gunakan McShort untuk cerita naratif atau komposisi khusus format dengan ID unik, pertahankan demo dan proyek lain. Sesuaikan durasi dengan timeline dialog dan aksi. Untuk preview 540 × 960 dari komposisi 1080 × 1920 gunakan skala 0.5. Jangan menyerahkan McDemo sebagai pengganti cerita.
+6. Jika tersedia mix sepanjang video dan SRT, jalankan dari folder engine dengan jalur sebenarnya.
 
 ```sh
 bash "<skill>/scripts/render_preview.sh" src/index.ts Story projects/slug/audio/vo.wav projects/slug/captions.srt projects/slug/preview.mp4
 ```
 
-Perintah ini mematikan audio komposisi dan memakai track eksternal. Jika ada musik atau SFX yang disetujui, berikan mix lengkap. Tanpa VO, gunakan CLI lokal `./node_modules/.bin/remotion render src/index.ts Story projects/slug/silent.mp4 --muted` untuk storyboard senyap sesuai permintaan. Pertahankan alur persetujuan untuk tahap selanjutnya.
+Perintah ini mematikan audio komposisi dan memakai track eksternal. Jika ada musik atau SFX yang disetujui, berikan mix lengkap. Untuk label yang sudah ada dalam video, ganti argumen SRT dengan `-`. Untuk storyboard senyap, gunakan CLI lokal `./node_modules/.bin/remotion render src/index.ts Story projects/slug/silent.mp4 --muted` untuk storyboard senyap sesuai permintaan. Pertahankan alur persetujuan untuk tahap selanjutnya.
 
 ## Mode hybrid untuk cerita baru
 
@@ -64,13 +76,13 @@ Ketika u kurang dari 1, posisi kaki di dunia harus tetap selama badan maju. Untu
 ## Preview dan pengiriman
 
 1. Render uji satu siklus langkah penuh dan kontak paling sulit. Bandingkan frame berurutan dengan patokan lingkungan. Jika ada glitch, cek juga dalam gerak lambat.
-2. Tampilkan storyboard bergerak dengan VO dan caption. Sebutkan bagian yang diuji, masih sebagian dan tidak relevan beserta alasannya. Ikuti persetujuan pengguna untuk draft atau langsung final.
+2. Tampilkan storyboard bergerak dengan audio dan teks sesuai format. Sebutkan bagian yang diuji, masih sebagian dan tidak relevan beserta alasannya. Ikuti persetujuan pengguna untuk draft atau langsung final.
 3. Tempatkan caption pendek sesuai jeda VO, dengan kontras kuat dan ruang aman dari tombol Shorts. Periksa kalimat terpanjang dan bisikan terakhir. Pertahankan pilihan musik dan SFX yang disetujui.
-4. Render ulang adegan pada resolusi asli 1440 × 2560 untuk final vertikal 2K. Pertahankan fps dan timing versi yang disetujui kecuali diminta berubah. Bila perlu, bagi render per shot tanpa celah atau duplikasi frame. Gabungkan dengan VO asli dan caption pada resolusi final.
+4. Render ulang adegan pada resolusi asli 1440 × 2560 untuk final vertikal 2K. Gunakan 60 fps secara default. Hitung ulang frame agar durasi dan timing tetap sesuai preview. Bila perlu, bagi render per shot tanpa celah atau duplikasi frame. Gabungkan dengan VO asli dan caption pada resolusi final.
 5. Simpan hanya MP4 final di Output 2K/<Judul Video>.mp4 relatif terhadap root proyek. Simpan preview dan berkas kerja di folder proyek terkait. Periksa dengan Python 3 dan ffprobe menggunakan jalur skrip relatif terhadap folder skill.
 
 ```sh
-python3 scripts/check_final.py "Output 2K/Judul Video.mp4" --vo "projects/slug/audio/josh.mp3" --fps 30
+python3 scripts/check_final.py "Output 2K/Judul Video.mp4" --vo "projects/slug/audio/mix.wav" --fps 60
 ```
 
 Sesuaikan fps dengan target. Skrip memeriksa metadata dan durasi. Tonton juga MP4 akhir untuk mengecek sinkronisasi, caption, kontinuitas, titik kontak serta shot yang direvisi. Laporkan hanya hasil yang sudah diverifikasi.

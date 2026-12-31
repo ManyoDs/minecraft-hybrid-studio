@@ -1,6 +1,24 @@
 # Minecraft Hybrid Studio
 
-Skill Codex untuk membuat video cerita voxel vertikal, dari naskah atau rekaman narasi sampai pemeriksaan MP4 final. Fokusnya pada gerakan karakter, pilihan kamera, interaksi dengan benda, dan sinkronisasi caption.
+Skill Codex untuk produksi Shorts vertikal dari ide hingga MP4 final.
+
+| Format | Durasi | Contoh |
+| --- | --- | --- |
+| Emotional Story | 60–90 detik | Rent a Family |
+| Absurd Challenge | 20–30 detik | Which Block Can Stop a Giant Hammer? |
+| POV Gameplay Story | 45–75 detik | Minecraft Dad membangun rumah pohon |
+
+[Panduan produksi dan pemeriksaan tiga format](skills/voxel-story-director/references/formats.md)
+
+Contoh prompt yang bisa langsung dipakai
+
+```text
+Gunakan $voxel-story-director untuk membuat Emotional Story tentang bekal terakhir dari Ibu.
+Gunakan $voxel-story-director untuk membuat Absurd Challenge lima level, satu arena, 25 detik.
+Gunakan $voxel-story-director untuk membuat POV Minecraft Dad membangun waterpark untuk anaknya.
+```
+
+Preview default 540 × 960. Minta render 2K untuk menghasilkan video 1440 × 2560 pada 60 fps di `Output 2K/<Judul Video>.mp4`. Untuk label yang dirender langsung dalam komposisi, masukkan `-` sebagai pengganti jalur SRT pada render_preview.sh. Gunakan mix lengkap sebagai acuan durasi untuk video dengan beberapa trek.
 
 **Mode default untuk cerita baru adalah Hybrid Minecraft Java + Custom Voxel.**
 
@@ -133,7 +151,7 @@ Pertahankan VO dan bagian lain yang sudah disetujui.
 
 ```text
 Gunakan $voxel-story-director. Render versi terakhir yang disetujui
-ke 1440 × 2560. Pertahankan fps, audio, dan caption preview.
+ke 1440 × 2560, 60 fps dengan timing, audio, dan caption preview.
 Simpan di Output 2K/Dad’s Old Shoes.mp4. Periksa MP4 hasil ekspor.
 ```
 
@@ -147,7 +165,7 @@ Siapkan Python 3 dan `ffprobe` dari FFmpeg. Jalankan dari **folder utama proyek 
 python3 "${CODEX_HOME:-$HOME/.codex}/skills/voxel-story-director/scripts/check_final.py" \
   "Output 2K/Dad’s Old Shoes.mp4" \
   --vo "projects/shoes/audio/josh.mp3" \
-  --fps 30
+  --fps 60
 ```
 
 Skrip mengecek resolusi 1440 × 2560, FPS rata-rata, keberadaan audio, dan selisih durasi video, audio final, serta VO asli. Toleransinya satu frame ditambah 50 milidetik. Kode keluar `0` berarti pemeriksaan teknis lolos.
